@@ -1,0 +1,29 @@
+---- Task 5 ------------------------
+CompletableFuture va Future o'rtasidagi farq: CompletableFuture Future'ning
+takomillashtirilgan versiyasi, Future asinxron emas, undagi qiymat get() metodi orqali olinadi,
+CompletableFuturedan qiymatni olish, u bilan task bajarib yana qaytarib yuborish ham mumkin,
+runAsync metodi, thenAccept consumer qabul qiladi, qiymatni olib task bajaradi lekin qaytarmaydi,
+thenApply metodi esa qiymatni qabul qiladi va task bajarib qiymat qaytaradi
+
+---- Task 6 ------------------------
+Thread Pools - bu javada bir nechta threadlar to'plami (havzasi)
+Foydasi: thread yaratishga hojat qolmaydi, performance yaxshilanadi, faqat task beriladi
+Thread Pool yaratish uchun Executors classidan foydalanamiz:
+Executors.newSingleThreadExecutor() - faqat bitta thread bor, tasklar ketma-ket bajariladi;
+Executors.newScheduledThreadPool() - rejalashtirilgan ishlar uchun;
+Executors.newCachedThreadPool() - tasklarga qarab thread yaratiladi;
+Executors.fixedThreadPool(n) - nta thread yaratadi, navbat bilan ishlaydi;
+
+---- Task 7 ------------------------
+Javada Thread-safe collectionlar 2 turga bo'linadi:
+1. Synchronized collections ->
+        Collections.synchronizedList()
+        Collections.synchronizedCollection()
+        Collections.synchronizedSet()
+        Collections.synchronizedMap()
+        Collections.synchronizedSortedMap()
+2. Concurrent collections ->
+        ConcurrentLinkedQueue<E>
+        ConcurrentLinkedDeque<E>
+        ConcurrentMap<K, V>
+        ConcurrentHashMap<K, V>
